@@ -1,0 +1,38 @@
+From 170862111a58f23bf0bf39b4cc3f8deb23c4705a Mon Sep 17 00:00:00 2001
+From: Anas Masood <anasmasood94@gmail.com>
+Date: Thu, 18 Aug 2022 14:55:42 +0500
+Subject: [PATCH] Update setup guide option on widget page.
+
+---
+ containers/siteWidgets/show/codeSnippet/index.js | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/containers/siteWidgets/show/codeSnippet/index.js b/containers/siteWidgets/show/codeSnippet/index.js
+index 80cff7c5b..0acb9c4d1 100644
+--- a/containers/siteWidgets/show/codeSnippet/index.js
++++ b/containers/siteWidgets/show/codeSnippet/index.js
+@@ -42,6 +42,10 @@ const CodeSnippet = ({
+ 
+   const { website_url = "" } = siteWidget.attributes || {};
+ 
++  const setupGuidePath = getPath("setupGuidePath", {
++    organization_id: auth.organization.id
++  }).as;
++
+   useEffect(() => {
+     if (siteWidget.attributes?.uid) {
+       setCodeString(
+@@ -236,7 +240,9 @@ const CodeSnippet = ({
+                     Send to teammate
+                   </button>
+                   {/* //todo: LINK TO HELP GUIDE */}
+-                  <a className="setup-link">Setup guide</a>
++                  <a className="setup-link" href={setupGuidePath}>
++                    Setup guide
++                  </a>
+                 </div>
+                 <div className="buttons-group">
+                   <div className="copy-code-confirm">{codeCopied ? "Code copied!" : ""}</div>
+-- 
+2.32.1 (Apple Git-133)
+

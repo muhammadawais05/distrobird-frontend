@@ -1,0 +1,20 @@
+import { normalizeData } from "../../../lib/object";
+
+const getDailyConferences = url => async (_dispatch, _getState, { api }) => {
+  function onSuccess(response) {
+    return normalizeData(response);
+  }
+
+  function onError(error) {
+    return Promise.reject(error.response);
+  }
+
+  try {
+    const response = await api.get(url);
+    return onSuccess(response);
+  } catch (error) {
+    return onError(error);
+  }
+};
+
+export default getDailyConferences;

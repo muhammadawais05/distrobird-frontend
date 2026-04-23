@@ -1,0 +1,21 @@
+import { normalizeData } from "../../lib/object";
+
+const createDnc = values => async (_dispatch, getState, { api }) => {
+  function onSuccess(response) {
+    return normalizeData(response);
+  }
+
+  function onError(error) {
+    return Promise.reject(error.response);
+  }
+
+  try {
+    const orgId = getState().auth.organization.id;
+    const response = await api.post(`/organizations/${orgId}/dncs`, values);
+    return onSuccess(response);
+  } catch (error) {
+    return onError(error);
+  }
+};
+
+export default createDnc;

@@ -1,0 +1,6 @@
+const OPEN_PROMPT = "OPEN_PROMPT";
+const CLOSE_PROMPT = "CLOSE_PROMPT";
+
+const INITIAL_STATE = { open: false };
+
+export { OPEN_PROMPT, CLOSE_PROMPT, INITIAL_STATE };

@@ -1,0 +1,5 @@
+const INITIAL_STATE = { balance: 0, updated_at: null, add_credit: false };
+const UPDATE_BALANCE = "UPDATE_BALANCE";
+const TOGGLE_ADD_CREDIT_MODAL = "TOGGLE_ADD_CREDIT_MODAL";
+
+export { UPDATE_BALANCE, INITIAL_STATE, TOGGLE_ADD_CREDIT_MODAL };

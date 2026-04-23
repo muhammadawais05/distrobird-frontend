@@ -1,0 +1,5 @@
+const SET_MEMBER_STATUS_PAYLOAD = "SET_MEMBER_STATUS_PAYLOAD";
+
+const INITIAL_STATE = { activeStatus: undefined };
+
+export { SET_MEMBER_STATUS_PAYLOAD, INITIAL_STATE };
